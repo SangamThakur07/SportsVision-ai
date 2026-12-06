@@ -100,16 +100,16 @@
   .slide-container {
     width: 100%;
     max-width: 1180px;
-    min-height: 645px;
     background: linear-gradient(180deg, #0F172A 0%, #0B1221 100%);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-top: 4px solid var(--green);
     border-radius: 16px;
     padding: 24px 30px 18px;
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
     display: none;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 14px;
     animation: fadeSlide 0.25s ease;
   }
   .slide-container.active { display: flex; }
@@ -166,20 +166,12 @@
 
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--accent, var(--green));
     border-radius: 12px;
-    padding: 15px 17px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--accent, var(--green));
   }
   .card.blue { --accent: var(--blue); }
   .card.amber { --accent: var(--amber); }
@@ -187,9 +179,11 @@
   .card.red { --accent: var(--red); }
 
   .card-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent, var(--green));
     color: var(--accent, var(--green));
     display: flex;
     align-items: center;
@@ -198,11 +192,11 @@
   }
   ul { list-style: none; padding: 0; }
   li {
-    font-size: 12.2px;
-    line-height: 1.46;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: var(--soft);
-    margin-bottom: 6px;
-    padding-left: 14px;
+    margin-bottom: 8px;
+    padding-left: 15px;
     position: relative;
   }
   li::before {
@@ -1069,47 +1063,48 @@
       <div class="card">
         <div class="card-title">Summary of Achievements</div>
         <ul>
-          <li><strong>100% Objectives Met:</strong> All 6 objectives (O1–O6) verified on 1080p Bundesliga footage.</li>
-          <li><strong>Zero Sideline Leakage:</strong> Calibrated 78% ROI prunes 100% of coaches, linesmen &amp; camera crew.</li>
-          <li><strong>True 22-Player Rosters:</strong> Maps noisy MOT counters into 11 White vs 11 Red (#1 GK &rarr; #11 LW).</li>
-          <li><strong>+12.4% Team Gain:</strong> ResNet-18 achieves 94.8% accuracy vs 82.4% HSV with Grad-CAM proof.</li>
-          <li><strong>Real-Time Analytics:</strong> Smoothed km/h speed, 2D KDE heatmaps &amp; possession at 28.4 FPS.</li>
-          <li><strong>19 / 19 Tests Passing:</strong> Full automated pytest suite verified.</li>
+          <li><strong>100% Objectives Met:</strong> All O1–O6 verified on 1080p footage.</li>
+          <li><strong>Zero Sideline Noise:</strong> 78% ROI removes 100% of staff.</li>
+          <li><strong>True 11v11 Rosters:</strong> Maps raw IDs to #1 GK &rarr; #11 LW.</li>
+          <li><strong>+12.4% Team Gain:</strong> ResNet-18 hits 94.8% with Grad-CAM.</li>
+          <li><strong>Real-Time Analytics:</strong> Speed &amp; heatmaps at 28.4 FPS.</li>
+          <li><strong>19 / 19 Pytest Pass:</strong> Full automated test suite verified.</li>
         </ul>
       </div>
 
       <div class="card amber">
-        <div class="card-title">Viva Examination Q&amp;A (Click to Reveal)</div>
+        <div class="card-title">Viva Q&amp;A (Click to Reveal)</div>
         <div class="viva-item open">
-          <button class="viva-q" onclick="toggleViva(this)">Q1: Why ByteTrack over DeepSORT? <span>▾</span></button>
-          <div class="viva-a">ByteTrack associates low-confidence detections (0.15–0.50), preventing track loss and ID switches during aerial duels and penalty-box congestion.</div>
+          <button class="viva-q" onclick="toggleViva(this)">Q1: Why ByteTrack? <span>▾</span></button>
+          <div class="viva-a">Uses low-confidence boxes (0.15–0.50) to keep tracks during tackles &amp; crowded boxes.</div>
         </div>
         <div class="viva-item">
-          <button class="viva-q" onclick="toggleViva(this)">Q2: Why 78% Pitch Cutoff? <span>▸</span></button>
-          <div class="viva-a">The deepest active pitch player sits at y = 70.3%, whereas sideline staff sit at y &ge; 87.9%. 78% provides an optimal geometric safety margin.</div>
+          <button class="viva-q" onclick="toggleViva(this)">Q2: Why 78% Cutoff? <span>▸</span></button>
+          <div class="viva-a">Pitch players sit &le;70.3% H, while sideline staff sit &ge;87.9% H — giving a safe margin.</div>
         </div>
         <div class="viva-item">
-          <button class="viva-q" onclick="toggleViva(this)">Q3: Why ResNet-18 over HSV? <span>▸</span></button>
-          <div class="viva-a">HSV fails under stadium shadows &amp; floodlight glare; ResNet-18 layer4 captures spatial jersey textures invariant to lighting shifts.</div>
+          <button class="viva-q" onclick="toggleViva(this)">Q3: Why ResNet-18? <span>▸</span></button>
+          <div class="viva-a">Captures jersey texture invariant to stadium shadows &amp; floodlight glare (vs HSV).</div>
         </div>
         <div class="viva-item" style="margin-bottom:0;">
-          <button class="viva-q" onclick="toggleViva(this)">Q4: Why do some players move less? <span>▸</span></button>
-          <div class="viva-a">Defenders hold compact tactical zones (&lt;12 km/h) during short clips while wingers &amp; strikers execute high-speed sprints (&gt;25 km/h).</div>
+          <button class="viva-q" onclick="toggleViva(this)">Q4: Why speeds vary? <span>▸</span></button>
+          <div class="viva-a">Defenders hold compact zones (&lt;12 km/h) while wingers execute 25+ km/h sprints.</div>
         </div>
       </div>
 
       <div class="card blue">
         <div class="card-title">Future Research Roadmap</div>
         <ul>
-          <li><strong>1. Automated 3&times;3 Homography:</strong> Detect pitch line &amp; circle intersections to compute dynamic per-frame homography under camera pan/zoom.</li>
-          <li><strong>2. Tactical Event Detection:</strong> Automated offside lines, passing network graphs, pressing traps, and counter-attack xT models.</li>
-          <li><strong>3. Multi-Camera Re-ID:</strong> Fuse wide broadcast &amp; behind-goal angles for uninterrupted 90-minute stadium tracking.</li>
+          <li><strong>1. Auto Homography:</strong> Detect pitch lines for frame-by-frame 3&times;3 calibration.</li>
+          <li><strong>2. Tactical Events:</strong> Automated offside lines, pass networks &amp; xT models.</li>
+          <li><strong>3. Multi-Camera Re-ID:</strong> Fuse broadcast &amp; goal feeds for full 90-min tracking.</li>
         </ul>
-        <div style="margin-top:auto; background:#0A101F; border:1px solid var(--blue); border-radius:8px; padding:10px 12px; text-align:center;">
-          <strong style="color:var(--green); font-size:13px;">Thank You! Ready for Evaluation &amp; Demo</strong><br>
-          <span style="font-size:11px; color:var(--muted);">Sangam Thakur (12403852) &bull; Viren (12409626)<br>Lovely Professional University &bull; CSE 2026</span>
-        </div>
       </div>
+    </div>
+
+    <div class="card" style="background:var(--card-alt); text-align:center; padding:12px 16px;">
+      <strong style="color:var(--green); font-size:15px;">Thank You! Ready for Live Dashboard Demo &amp; Viva Questions</strong>
+      <span style="font-size:12px; color:var(--soft); margin-top:3px;">Sangam Thakur (12403852) &bull; Viren (12409626) &bull; Dept. of CSE, Lovely Professional University (2026)</span>
     </div>
   </div>
   <div class="slide-footer">
