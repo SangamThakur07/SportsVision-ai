@@ -538,7 +538,7 @@
     <button class="page-pill" onclick="showSlide(5)">5. ResNet & 22-Roster</button>
     <button class="page-pill" onclick="showSlide(6)">6. Kinematics & KDE</button>
     <button class="page-pill" onclick="showSlide(7)">7. Visuals & Benchmarks</button>
-    <button class="page-pill" onclick="showSlide(8)">8. Conclusion & Viva</button>
+    <button class="page-pill" onclick="showSlide(8)">8. Conclusion</button>
   </div>
 </div>
 <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
@@ -1045,70 +1045,47 @@
   </div>
 </div>
 
-<!-- ==================== PAGE 8: CONCLUSION, VIVA Q&A & FUTURE SCOPE ==================== -->
+<!-- ==================== PAGE 8: CONCLUSION & FUTURE SCOPE ==================== -->
 <div class="slide-container" id="slide-8">
   <div class="slide-header">
     <div>
-      <div class="slide-category">07 • Summary, Defense &amp; Future Roadmap</div>
-      <div class="slide-title">Conclusion, Interactive Viva Q&amp;A &amp; Future Scope</div>
+      <div class="slide-category">07 • Summary &amp; Future Roadmap</div>
+      <div class="slide-title">Conclusion &amp; Future Research Scope</div>
     </div>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <button class="tab-btn no-print" onclick="toggleAllViva()">Toggle All Viva Answers</button>
-      <span class="page-badge">PAGE 8 / 8</span>
-    </div>
+    <span class="page-badge">PAGE 8 / 8</span>
   </div>
 
   <div class="slide-body">
-    <div class="grid-3">
+    <div class="grid-2">
       <div class="card">
         <div class="card-title">Summary of Achievements</div>
         <ul>
-          <li><strong>100% Objectives Met:</strong> All O1–O6 verified on 1080p footage.</li>
-          <li><strong>Zero Sideline Noise:</strong> 78% ROI removes 100% of staff.</li>
-          <li><strong>True 11v11 Rosters:</strong> Maps raw IDs to #1 GK &rarr; #11 LW.</li>
-          <li><strong>+12.4% Team Gain:</strong> ResNet-18 hits 94.8% with Grad-CAM.</li>
-          <li><strong>Real-Time Analytics:</strong> Speed &amp; heatmaps at 28.4 FPS.</li>
+          <li><strong>100% Objectives Met:</strong> All 6 objectives (O1–O6) verified on 1080p footage.</li>
+          <li><strong>Zero Sideline Noise:</strong> Calibrated 78% ROI removes 100% of dugout &amp; media staff.</li>
+          <li><strong>True 11v11 Rosters:</strong> Maps raw IDs to #1 GK &rarr; #11 LW per team.</li>
+          <li><strong>+12.4% Team Accuracy:</strong> ResNet-18 hits 94.8% with Grad-CAM saliency proof.</li>
+          <li><strong>Real-Time Analytics:</strong> Smoothed km/h speed &amp; 2D KDE heatmaps at 28.4 FPS.</li>
           <li><strong>19 / 19 Pytest Pass:</strong> Full automated test suite verified.</li>
         </ul>
-      </div>
-
-      <div class="card amber">
-        <div class="card-title">Viva Q&amp;A (Click to Reveal)</div>
-        <div class="viva-item open">
-          <button class="viva-q" onclick="toggleViva(this)">Q1: Why ByteTrack? <span>▾</span></button>
-          <div class="viva-a">Uses low-confidence boxes (0.15–0.50) to keep tracks during tackles &amp; crowded boxes.</div>
-        </div>
-        <div class="viva-item">
-          <button class="viva-q" onclick="toggleViva(this)">Q2: Why 78% Cutoff? <span>▸</span></button>
-          <div class="viva-a">Pitch players sit &le;70.3% H, while sideline staff sit &ge;87.9% H — giving a safe margin.</div>
-        </div>
-        <div class="viva-item">
-          <button class="viva-q" onclick="toggleViva(this)">Q3: Why ResNet-18? <span>▸</span></button>
-          <div class="viva-a">Captures jersey texture invariant to stadium shadows &amp; floodlight glare (vs HSV).</div>
-        </div>
-        <div class="viva-item" style="margin-bottom:0;">
-          <button class="viva-q" onclick="toggleViva(this)">Q4: Why speeds vary? <span>▸</span></button>
-          <div class="viva-a">Defenders hold compact zones (&lt;12 km/h) while wingers execute 25+ km/h sprints.</div>
-        </div>
       </div>
 
       <div class="card blue">
         <div class="card-title">Future Research Roadmap</div>
         <ul>
-          <li><strong>1. Auto Homography:</strong> Detect pitch lines for frame-by-frame 3&times;3 calibration.</li>
-          <li><strong>2. Tactical Events:</strong> Automated offside lines, pass networks &amp; xT models.</li>
-          <li><strong>3. Multi-Camera Re-ID:</strong> Fuse broadcast &amp; goal feeds for full 90-min tracking.</li>
+          <li><strong>1. Automated 3&times;3 Homography:</strong> Detect pitch lines &amp; circle intersections for frame-by-frame metric calibration under camera zoom/pan.</li>
+          <li><strong>2. Tactical Event Detection:</strong> Automated offside lines, passing network graphs, pressing traps, and expected threat (xT) scoring.</li>
+          <li><strong>3. Multi-Camera Re-ID:</strong> Fuse broadcast &amp; behind-goal camera feeds for uninterrupted 90-minute stadium tracking.</li>
         </ul>
       </div>
     </div>
 
-    <div class="card" style="background:var(--card-alt); text-align:center; padding:12px 16px;">
-      <strong style="color:var(--green); font-size:15px;">Thank You! Ready for Live Dashboard Demo &amp; Viva Questions</strong>
-      <span style="font-size:12px; color:var(--soft); margin-top:3px;">Sangam Thakur (12403852) &bull; Viren (12409626) &bull; Dept. of CSE, Lovely Professional University (2026)</span>
+    <div class="card" style="background:var(--card-alt); text-align:center; padding:14px 18px;">
+      <strong style="color:var(--green); font-size:15.5px;">Thank You! Ready for Live Dashboard Demonstration</strong>
+      <span style="font-size:12.5px; color:var(--soft); margin-top:4px;">Sangam Thakur (12403852) &bull; Viren (12409626) &bull; Dept. of CSE, Lovely Professional University (2026)</span>
     </div>
   </div>
   <div class="slide-footer">
-    <span>Interactive: Click any Viva question to test yourself, or click Print / Save 8-Page PDF below.</span>
+    <span>Lovely Professional University (CSE) • Use 🖨️ Print / Save 8-Page PDF below to export.</span>
     <span>SportsVision AI • Page 8 of 8</span>
   </div>
 </div>

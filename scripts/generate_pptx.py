@@ -608,41 +608,32 @@ def create_presentation():
              ], ACCENT_AMBER, font_size=10.5, space_after=4.5, title_size=13)
 
     # ==========================================================================
-    # SLIDE 8: Conclusion, Viva Q&A & Future Scope (Compact, Large Text, Balanced!)
+    # SLIDE 8: Conclusion & Future Research Scope
     # ==========================================================================
     s8 = prs.slides.add_slide(blank_layout)
     set_bg(s8)
-    add_header_footer(s8, 8, "Conclusion, Viva Examination Q&A & Future Scope", "07 • Summary, Defense & Roadmap")
+    add_header_footer(s8, 8, "Conclusion & Future Research Scope", "07 • Summary & Roadmap")
 
-    add_card(s8, Inches(0.6), Inches(1.22), Inches(3.88), Inches(4.45),
+    add_card(s8, Inches(0.6), Inches(1.22), Inches(5.95), Inches(4.45),
              "Summary of Achievements",
              [
-                 ("100% Objectives Met:", "All O1–O6 verified on 1080p footage."),
-                 ("Zero Sideline Noise:", "78% ROI removes 100% of staff."),
-                 ("True 11v11 Rosters:", "Maps raw IDs to #1 GK → #11 LW."),
-                 ("+12.4% Team Accuracy:", "ResNet-18 hits 94.8% with Grad-CAM."),
-                 ("Real-Time Analytics:", "km/h speed & heatmaps at 28.4 FPS."),
-                 ("19 / 19 Pytest Pass:", "Full automated test suite verified.")
-             ], ACCENT_GREEN, font_size=11.0, space_after=7)
+                 ("100% Objectives Met:", "All 6 objectives (O1–O6) verified on 1080p footage."),
+                 ("Zero Sideline Noise:", "Calibrated 78% ROI removes 100% of dugout & media staff."),
+                 ("True 11v11 Rosters:", "Maps noisy MOT IDs into #1 GK → #11 LW per team."),
+                 ("+12.4% Team Accuracy:", "ResNet-18 achieves 94.8% accuracy with Grad-CAM proof."),
+                 ("Real-Time Analytics:", "Smoothed km/h speed & 2D KDE heatmaps at 28.4 FPS."),
+                 ("19 / 19 Pytest Pass:", "Full automated unit & integration test suite verified.")
+             ], ACCENT_GREEN, font_size=11.8, space_after=8.5, title_size=14.5)
 
-    add_card(s8, Inches(4.68), Inches(1.22), Inches(4.22), Inches(4.45),
-             "Viva Defense Q&A",
-             [
-                 ("Q1: Why ByteTrack?", "Uses low-score boxes (0.15–0.50) to keep tracks during tackles."),
-                 ("Q2: Why 78% Cutoff?", "Players sit ≤70.3% H; sideline staff sit ≥87.9% H."),
-                 ("Q3: Why ResNet-18?", "Captures jersey texture invariant to stadium shadows."),
-                 ("Q4: Why speeds vary?", "Defenders hold zones (<12 km/h); wingers sprint >25 km/h.")
-             ], ACCENT_AMBER, font_size=11.0, space_after=8.5)
-
-    add_card(s8, Inches(9.10), Inches(1.22), Inches(3.63), Inches(4.45),
+    add_card(s8, Inches(6.78), Inches(1.22), Inches(5.95), Inches(4.45),
              "Future Research Roadmap",
              [
-                 ("1. Auto Homography:", "Detect pitch lines for frame-by-frame 3×3 calibration."),
-                 ("2. Tactical Events:", "Automated offside lines, pass networks & xT models."),
-                 ("3. Multi-Camera Re-ID:", "Fuse broadcast & goal angles for full 90-min tracking.")
-             ], ACCENT_BLUE, font_size=11.2, space_after=11)
+                 ("1. Automated 3×3 Homography:", "Detect pitch lines & circle intersections for frame-by-frame metric calibration under camera zoom/pan."),
+                 ("2. Tactical Event Detection:", "Automated offside lines, passing network graphs, pressing traps, and expected threat (xT) scoring."),
+                 ("3. Multi-Camera Re-ID:", "Fuse broadcast & behind-goal camera angles for uninterrupted 90-minute match tracking.")
+             ], ACCENT_BLUE, font_size=12.0, space_after=14, title_size=14.5)
 
-    # Clean bottom sign-off bar filling the space purposefully
+    # Clean bottom sign-off bar
     signoff = s8.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.6), Inches(5.86), Inches(12.133), Inches(1.04))
     signoff.adjustments[0] = 0.08
     signoff.fill.solid()
@@ -653,9 +644,9 @@ def create_presentation():
     stf.word_wrap = True
     stf.vertical_anchor = MSO_ANCHOR.MIDDLE
     sp1 = stf.paragraphs[0]
-    sp1.text = "Thank You! Ready for Live Dashboard Demo & Viva Questions"
+    sp1.text = "Thank You! Ready for Live Dashboard Demonstration"
     sp1.alignment = PP_ALIGN.CENTER
-    sp1.font.size = Pt(14)
+    sp1.font.size = Pt(14.5)
     sp1.font.bold = True
     sp1.font.color.rgb = ACCENT_GREEN
     sp2 = stf.add_paragraph()
